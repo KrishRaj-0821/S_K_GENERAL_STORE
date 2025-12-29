@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S.K. General - Home</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        xintegrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-yellow: #ffc107;
+            --primary-green: #198754;
+            --dark-green: #0f5132;
+            --light-bg: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light-bg);
+            padding-top: 0; /* Reset */
+        }
+
+        /* --- Navbar Styling --- */
+        .top-bar {
+            background-color: var(--primary-yellow);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .main-navbar {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-green) !important;
+            display: flex;
+            align-items: center;
+            letter-spacing: -0.5px;
+        }
+
+        .search-container .input-group {
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border-radius: 50px;
+            overflow: hidden;
+            border: 1px solid #eee;
+        }
+
+        .search-container input {
+            border: none;
+            padding-left: 20px;
+        }
+        
+        .search-container input:focus {
+            box-shadow: none;
+        }
+
+        .search-container button {
+            background-color: var(--primary-green);
+            color: white;
+            border: none;
+            padding: 0 25px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .search-container button:hover {
+            background-color: var(--dark-green);
+        }
+
+        .nav-icon-link {
+            color: #333;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-icon-link:hover {
+            color: var(--primary-green);
+        }
+
+        /* --- Carousel Styling --- */
+        .carousel-item {
+            height: 400px; /* Default height for desktop */
+            background-color: #000; /* Fallback for transparency */
+        }
+
+        .carousel-item img {
+            height: 100%;
+            object-fit: cover;
+            width: 100%;
+            opacity: 0.9; /* Slight dim for text readability */
+        }
+
+        .carousel-caption {
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(2px);
+            border-radius: 15px;
+            padding: 20px;
+            bottom: 20%;
+        }
+
+        /* --- Feature Section --- */
+        .category-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #eee;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            border-color: var(--primary-yellow);
+        }
+
+        .category-icon {
+            font-size: 2.5rem;
+            color: var(--primary-green);
+            margin-bottom: 10px;
+        }
+
+        /* --- Product Card --- */
+        .product-card {
+            border: none;
+            border-radius: 10px;
+            background: white;
+            transition: all 0.3s;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .product-card:hover {
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .product-img-wrap {
+            height: 200px;
+            background-color: #f1f1f1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #aaa;
+            font-size: 3rem;
+        }
+
+        .btn-add-cart {
+            width: 100%;
+            background-color: #fff;
+            border: 2px solid var(--primary-green);
+            color: var(--primary-green);
+            font-weight: 600;
+        }
+
+        .btn-add-cart:hover {
+            background-color: var(--primary-green);
+            color: white;
+        }
+
+        /* --- Mobile Tweaks --- */
+        @media (max-width: 768px) {
+            .carousel-item {
+                height: 250px;
+            }
+            .navbar-brand {
+                font-size: 1.4rem;
+            }
+            .top-bar {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Top Info Bar -->
+    <div class="top-bar py-2 text-dark">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div>
+                <i class="bi bi-geo-alt-fill me-1"></i> Pincode: <strong>854330</strong>
+            </div>
+            <div class="d-none d-md-block">
+                <small><i class="bi bi-telephone-fill me-1"></i> Need Help? Call Us: <a style="text-decoration: none; color: #333; font-weight: 800;" href="tel:+918434103661">+91 84341 03661</a></small>
+            </div>
+            <div class="d-flex gap-3">
+                <a href="#" class="text-dark text-decoration-none"><small>Track Order</small></a>
+                <a href="#" class="text-dark text-decoration-none"><small>Offers</small></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation -->
+    <nav class="navbar navbar-expand-lg main-navbar">
+        <div class="container">
+            <!-- Brand / Logo -->
+            <a class="navbar-brand me-4" href="#">
+                <!-- Keeping your logo link exactly as requested -->
+                <img src="/store_logo.png" alt="Logo" width="50" height="50"
+                    class="d-inline-block align-text-top me-2 rounded-circle shadow-sm">
+                S.K. General
+            </a>
+
+            <!-- Mobile Toggle -->
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent"
+                aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <!-- Search Bar (Centered) -->
+                <form class="d-flex flex-grow-1 my-2 my-lg-0 mx-lg-5 search-container" role="search">
+                    <div class="input-group">
+                        <span class="input-group-text bg-white border-0"><i class="bi bi-search text-muted"></i></span>
+                        <input class="form-control" type="search" placeholder="Search for groceries, essentials..." aria-label="Search" />
+                        <button type="button">Search</button>
+                    </div>
+                </form>
+
+                <!-- Icons (Right) -->
+                <div class="d-flex align-items-center justify-content-center mt-3 mt-lg-0 gap-4">
+                    <a href="#" class="nav-icon-link text-center text-decoration-none">
+                        <i class="bi bi-person fs-4 d-block mb-1"></i>
+                        <span style="font-size: 12px; font-weight: 500;">Account</span>
+                    </a>
+                    
+                    <a href="#" class="nav-icon-link text-center text-decoration-none position-relative">
+                        <i class="bi bi-bag fs-4 d-block mb-1"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger border border-light">
+                            3
+                        </span>
+                        <span style="font-size: 12px; font-weight: 500;">Cart</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Carousel -->
+    <div id="mainCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="2"></button>
+        </div>
+
+        <div class="carousel-inner">
+            <!-- Slide 1 -->
+            <div class="carousel-item active">
+                <!-- Image link preserved -->
+                <img src="image.png" class="d-block w-100" alt="Store Front" onerror="this.src='https://placehold.co/1200x400?text=S.K.+General+Store';">
+                <div class="carousel-caption d-md-block">
+                    <h2 class="fw-bold display-6">Welcome to S.K. General</h2>
+                    <p class="fs-5">Quality products for your everyday needs.</p>
+                    <button class="btn btn-warning fw-bold mt-2">Shop Now</button>
+                </div>
+            </div>
+            <!-- Slide 2 -->
+            <div class="carousel-item">
+                <!-- Image link preserved -->
+                <img src="https://img.freepik.com/free-vector/hand-drawn-supermarket-facebook-cover_23-2150386287.jpg?semt=ais_hybrid&w=740&q=80"
+                    class="d-block w-100" alt="New Arrivals">
+                <div class="carousel-caption d-md-block">
+                    <h2 class="fw-bold display-6">Fresh Arrivals</h2>
+                    <p class="fs-5">Stock up your pantry with the best.</p>
+                    <button class="btn btn-light fw-bold mt-2 text-dark">View Catalog</button>
+                </div>
+            </div>
+            <!-- Slide 3 -->
+            <div class="carousel-item">
+                <!-- Image link preserved -->
+                <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=2070&auto=format&fit=crop"
+                    class="d-block w-100" alt="Big Sale">
+                <div class="carousel-caption d-md-block">
+                    <h2 class="fw-bold display-6">Super Saver Sale</h2>
+                    <p class="fs-5">Up to 50% off on household essentials.</p>
+                </div>
+            </div>
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+
+    <!-- Features / Categories Section -->
+    <section class="container my-5">
+        <h3 class="fw-bold mb-4 text-center">Shop by Category</h3>
+        <div class="row g-4">
+            <div class="col-6 col-md-3">
+                <div class="category-card">
+                    <i class="bi bi-basket category-icon"></i>
+                    <h5 class="fw-bold">Groceries</h5>
+                    <p class="text-muted small mb-0">Daily staples</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="category-card">
+                    <i class="bi bi-cup-hot category-icon"></i>
+                    <h5 class="fw-bold">Beverages</h5>
+                    <p class="text-muted small mb-0">Tea, Coffee & Juices</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="category-card">
+                    <i class="bi bi-droplet-half category-icon"></i>
+                    <h5 class="fw-bold">Personal Care</h5>
+                    <p class="text-muted small mb-0">Soaps & Shampoos</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="category-card">
+                    <i class="bi bi-house-door category-icon"></i>
+                    <h5 class="fw-bold">Household</h5>
+                    <p class="text-muted small mb-0">Cleaning & Needs</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section class="container my-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 class="fw-bold">Popular Products</h3>
+            <a href="#" class="text-decoration-none text-success fw-bold">View All <i class="bi bi-arrow-right"></i></a>
+        </div>
+        
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-4 g-4">
+            <!-- Product 1 -->
+            <div class="col">
+                <div class="product-card h-100 p-3">
+                    <div class="product-img-wrap rounded mb-3">
+                        <i class="bi bi-box-seam"></i>
+                    </div>
+                    <div class="card-body p-0">
+                        <h6 class="card-title fw-bold">Premium Rice (5kg)</h6>
+                        <p class="card-text text-muted small">High quality Basmati rice</p>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="fw-bold fs-5">₹450</span>
+                            <span class="text-decoration-line-through text-muted small">₹550</span>
+                        </div>
+                        <button class="btn btn-add-cart btn-sm">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <!-- Product 2 -->
+            <div class="col">
+                <div class="product-card h-100 p-3">
+                    <div class="product-img-wrap rounded mb-3">
+                        <i class="bi bi-bottle"></i>
+                    </div>
+                    <div class="card-body p-0">
+                        <h6 class="card-title fw-bold">Cooking Oil (1L)</h6>
+                        <p class="card-text text-muted small">Healthy refined oil</p>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="fw-bold fs-5">₹120</span>
+                            <span class="text-decoration-line-through text-muted small">₹140</span>
+                        </div>
+                        <button class="btn btn-add-cart btn-sm">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <!-- Product 3 -->
+            <div class="col">
+                <div class="product-card h-100 p-3">
+                    <div class="product-img-wrap rounded mb-3">
+                        <i class="bi bi-egg-fried"></i>
+                    </div>
+                    <div class="card-body p-0">
+                        <h6 class="card-title fw-bold">Farm Fresh Eggs</h6>
+                        <p class="card-text text-muted small">Pack of 12</p>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="fw-bold fs-5">₹80</span>
+                            <span class="text-decoration-line-through text-muted small">₹95</span>
+                        </div>
+                        <button class="btn btn-add-cart btn-sm">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+             <!-- Product 4 -->
+             <div class="col">
+                <div class="product-card h-100 p-3">
+                    <div class="product-img-wrap rounded mb-3">
+                        <i class="bi bi-cup-straw"></i>
+                    </div>
+                    <div class="card-body p-0">
+                        <h6 class="card-title fw-bold">Fruit Juice</h6>
+                        <p class="card-text text-muted small">Mixed Fruit - 1L</p>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="fw-bold fs-5">₹110</span>
+                            <span class="text-decoration-line-through text-muted small">₹130</span>
+                        </div>
+                        <button class="btn btn-add-cart btn-sm">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-5 pb-3">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5 class="text-warning fw-bold mb-3">S.K. General</h5>
+                    <p class="small text-white-50">Your trusted neighborhood store for quality products at the best prices. We deliver happiness to your doorstep.</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="fw-bold mb-3">Quick Links</h5>
+                    <ul class="list-unstyled small">
+                        <li><a href="#" class="text-white-50 text-decoration-none">About Us</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">Privacy Policy</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">Terms & Conditions</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">Contact Support</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="fw-bold mb-3">Contact Us</h5>
+                    <p class="small text-white-50">
+                        <i class="bi bi-geo-alt me-2"></i> 854330, Main Market Road<br>
+                        <i class="bi bi-telephone me-2"></i> <a href="tel:+918434103661" style="text-decoration: none;">+91 84341 03661</a><br>
+                        <i class="bi bi-envelope me-2"></i> support@skgeneral.com
+                    </p>
+                </div>
+            </div>
+            <hr class="border-secondary">
+            <div class="text-center small text-white-50">
+                &copy; 2024 S.K. General Store. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        xintegrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>
